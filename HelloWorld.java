@@ -2,18 +2,16 @@ public class HelloWorld {
     public static void main(String[] args) {
 
         if (args.length > 0) {
-            System.out.print("Hello ");
+            String result = "Hello ";
 
-            boolean first = true;
             for (String name : args) {
-                if (!first) {
-                    System.out.print(", ");
-                }
-                System.out.print(name);
-                first = false;
+                result += name + ", ";
             }
 
-            System.out.println("!");
+            // Remove last ", "
+            result = result.substring(0, result.length() - 2);
+
+            System.out.println(result + "!");
         } else {
             System.out.println("Hello, World!");
         }
